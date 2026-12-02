@@ -1,16 +1,17 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/category-icon";
 import { SearchBar } from "@/components/search-bar";
 import { PageShell } from "@/components/site-chrome";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BOT_PAGE_SIZE, BOT_VERIFICATION_LABEL, botFacetsQuery, botsQuery, validateBotSearch } from "@/lib/bots";
+import { BOT_PAGE_SIZE, BOT_REPORT_REASONS, BOT_VERIFICATION_LABEL, botFacetsQuery, botsQuery, readReportedBots, reportBot, saveReportedBot, validateBotSearch, type BotReportReason } from "@/lib/bots";
 import { BRAND } from "@/lib/brand";
 import { AGE_KEY } from "@/lib/local-consent";
 
@@ -99,7 +100,10 @@ function BotsPage() {
                 {bot.description ? <p className="result-description mb-4 line-clamp-3 break-words text-sm">{bot.description}</p> : null}
                 <div className="flex flex-wrap gap-2">{bot.category ? <Badge variant="secondary" className="max-w-full break-words">{categories.get(bot.category) ?? bot.category}</Badge> : null}{bot.verified ? <Badge variant="secondary" aria-label="Verified: this bot was checked and exists"><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5" />Verified</Badge> : <Badge variant="outline" className="text-muted-foreground">{BOT_VERIFICATION_LABEL}</Badge>}</div>
               </CardContent>
-              <CardFooter className="px-5"><Button asChild variant="outline" className="min-h-11 w-full"><a href={`https://t.me/${bot.username}`} target="_blank" rel="noopener noreferrer nofollow">Open in Telegram</a></Button></CardFooter>
+              <CardFooter className="flex flex-wrap items-center gap-2 px-5">
+                <Button asChild variant="outline" className="min-h-11 flex-1"><a href={`https://t.me/${bot.username}`} target="_blank" rel="noopener noreferrer nofollow">Open in Telegram</a></Button>
+                <BotReport botId={bot.id} username={bot.username} />
+              </CardFooter>
             </Card>
           </li>)}
         </ul>}
@@ -131,4 +135,38 @@ function BotResultsGate({ children }: { children: ReactNode }) {
     try { return Boolean(window.localStorage.getItem(AGE_KEY)); } catch { return false; }
   }, () => false);
   return confirmed ? children : <p className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">Confirm that you are 18 or older to view bots.</p>;
+}
+
+function BotReport({ botId, username }: { botId: string; username: string }) {
+  const [reported, setReported] = useState(false);
+  useEffect(() => {
+    if (readReportedBots().includes(botId)) setReported(true);
+  }, [botId]);
+
+  const mutation = useMutation({
+    mutationFn: (reason: BotReportReason) => reportBot(botId, reason),
+    onSuccess: () => {
+      saveReportedBot(botId);
+      setReported(true);
+    },
+  });
+
+  if (reported) {
+    return <p role="status" className="text-xs text-muted-foreground">Thanks, we'll take a look.</p>;
+  }
+
+  return <>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" disabled={mutation.isPending} aria-label={`Report @${username}`} className="min-h-11 shrink-0 px-3 text-xs text-muted-foreground">
+          {mutation.isPending ? "Sending…" : "Report"}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>What's wrong?</DropdownMenuLabel>
+        {BOT_REPORT_REASONS.map(option => <DropdownMenuItem key={option.value} className="min-h-11" onSelect={() => mutation.mutate(option.value)}>{option.label}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
+    {mutation.isError ? <p role="alert" className="w-full text-xs text-destructive">Couldn't send your report. Please try again.</p> : null}
+  </>;
 }
