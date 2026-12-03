@@ -12,3 +12,5 @@
 - [x] Verify bot rules and the live paged search/category flow
 - [ ] Add isolated staff Bots queries, review screen, navigation and dashboard tiles
 - [ ] Test Bots filter/action rules and verify available admin access
+- [x] Add the public Trending page, navigation and home topics strip
+- [x] Test trending helpers and verify phone/desktop layouts

@@ -19,6 +19,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBlocklistRouteImport } from './routes/admin.blocklist'
 import { Route as AdminBotsRouteImport } from './routes/admin.bots'
@@ -79,6 +80,11 @@ const TakedownRoute = TakedownRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/submit': typeof SubmitRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/admin/blocklist': typeof AdminBlocklistRoute
   '/admin/bots': typeof AdminBotsRoute
   '/admin/communities': typeof AdminCommunitiesRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
   '/submit': typeof SubmitRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/admin/blocklist': typeof AdminBlocklistRoute
   '/admin/bots': typeof AdminBotsRoute
   '/admin/communities': typeof AdminCommunitiesRoute
@@ -194,6 +202,7 @@ export interface FileRoutesById {
   '/submit': typeof SubmitRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/admin/blocklist': typeof AdminBlocklistRoute
   '/admin/bots': typeof AdminBotsRoute
   '/admin/communities': typeof AdminCommunitiesRoute
@@ -219,6 +228,7 @@ export interface FileRouteTypes {
     | '/submit'
     | '/takedown'
     | '/terms'
+    | '/trending'
     | '/admin/blocklist'
     | '/admin/bots'
     | '/admin/communities'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/submit'
     | '/takedown'
     | '/terms'
+    | '/trending'
     | '/admin/blocklist'
     | '/admin/bots'
     | '/admin/communities'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/submit'
     | '/takedown'
     | '/terms'
+    | '/trending'
     | '/admin/blocklist'
     | '/admin/bots'
     | '/admin/communities'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   SubmitRoute: typeof SubmitRoute
   TakedownRoute: typeof TakedownRoute
   TermsRoute: typeof TermsRoute
+  TrendingRoute: typeof TrendingRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CategorySlugRoute: typeof CategorySlugRoute
   CategoryIndexRoute: typeof CategoryIndexRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -480,6 +500,7 @@ const rootRouteChildren: RootRouteChildren = {
   SubmitRoute: SubmitRoute,
   TakedownRoute: TakedownRoute,
   TermsRoute: TermsRoute,
+  TrendingRoute: TrendingRoute,
   AdminLoginRoute: AdminLoginRoute,
   CategorySlugRoute: CategorySlugRoute,
   CategoryIndexRoute: CategoryIndexRoute,

@@ -16,8 +16,8 @@ export function SiteHeader() {
         <svg viewBox="0 0 36 36" className="public-logo h-9 w-9 shrink-0" aria-hidden="true"><rect width="36" height="36" rx="9"/><path d="M9 11h18v3H9zm0 6h13v3H9zm0 6h8v3H9z"/></svg>
         <span className="truncate">{BRAND.name}</span>
       </Link>
-      <nav aria-label="Main" className="hidden items-center gap-5 sm:flex"><HeaderLink to="/category">Browse</HeaderLink><HeaderLink to="/bots">Bots</HeaderLink><HeaderLink to="/submit">Submit a link</HeaderLink><HeaderLink to="/about">About</HeaderLink></nav>
-      <Sheet open={open} onOpenChange={setOpen}><SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 sm:hidden" aria-label="Open menu"><Menu /></Button></SheetTrigger><SheetContent className="w-72"><SheetTitle>Menu</SheetTitle><nav aria-label="Mobile" className="mt-8 flex flex-col" onClick={() => setOpen(false)}><HeaderLink to="/category">Browse</HeaderLink><HeaderLink to="/bots">Bots</HeaderLink><HeaderLink to="/submit">Submit a link</HeaderLink><HeaderLink to="/about">About</HeaderLink></nav></SheetContent></Sheet>
+      <nav aria-label="Main" className="hidden items-center gap-5 sm:flex"><HeaderLink to="/category">Browse</HeaderLink><HeaderLink to="/trending">Trending</HeaderLink><HeaderLink to="/bots">Bots</HeaderLink><HeaderLink to="/submit">Submit a link</HeaderLink><HeaderLink to="/about">About</HeaderLink></nav>
+      <Sheet open={open} onOpenChange={setOpen}><SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 sm:hidden" aria-label="Open menu"><Menu /></Button></SheetTrigger><SheetContent className="w-72"><SheetTitle>Menu</SheetTitle><nav aria-label="Mobile" className="mt-8 flex flex-col" onClick={() => setOpen(false)}><HeaderLink to="/category">Browse</HeaderLink><HeaderLink to="/trending">Trending</HeaderLink><HeaderLink to="/bots">Bots</HeaderLink><HeaderLink to="/submit">Submit a link</HeaderLink><HeaderLink to="/about">About</HeaderLink></nav></SheetContent></Sheet>
     </div>
   </header>;
 }
