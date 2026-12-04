@@ -1,10 +1,10 @@
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GatedContent } from "@/components/age-gate";
 import { PageShell } from "@/components/site-chrome";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,6 +17,14 @@ import { isRegion, sourceLabel, timeAgo, TREND_REGIONS, trendingQuery, validateT
 const TITLE = `Trending on Telegram — ${BRAND.name}`;
 const DESCRIPTION = "See what is trending right now in your country and worldwide, and jump straight to the Telegram channels and groups about it.";
 const CANONICAL = "https://communityscout-directory.lovable.app/trending";
+const REGION_GROUPS: { label: string; codes: readonly TrendRegion[] }[] = [
+  { label: "Top", codes: ["WW", "SITE"] },
+  { label: "Countries", codes: ["KE", "NG", "ZA", "US", "GB", "IN"] },
+  { label: "Languages", codes: ["L_SW", "L_AR", "L_HI", "L_ES", "L_FR", "L_PT"] },
+  { label: "Social", codes: ["SOCIAL"] },
+];
+const REGION_BY_CODE = new Map(TREND_REGIONS.map(region => [region.code, region]));
+const INITIAL_CHANNELS = 3;
 
 export const Route = createFileRoute("/trending")({
   validateSearch: validateTrendingSearch,
@@ -102,19 +110,26 @@ function TrendingPage() {
 
   return <PageShell>
     <h1 className="text-3xl font-bold">Trending on Telegram</h1>
-    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Wikipedia (in several languages), Mastodon and what people search for here. Listings are not endorsements.</p>
-    <nav aria-label="Trending regions" className="mt-6 flex gap-2 overflow-x-auto pb-2">
-      {TREND_REGIONS.map(region => <Button key={region.code} type="button" variant="outline" aria-pressed={activeRegion === region.code} className={`min-h-11 shrink-0 rounded-full ${activeRegion === region.code ? "border-primary text-primary" : "text-muted-foreground"}`} onClick={() => chooseRegion(region.code)}>{region.label}</Button>)}
+    <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Wikipedia (in several languages), Mastodon and what people search for here. Listings are not endorsements.</p>
+    <nav aria-label="Trending regions" className="mt-8 flex items-center gap-2 overflow-x-auto pb-2">
+      {REGION_GROUPS.map((group, groupIndex) => <div key={group.label} role="group" aria-label={group.label} className={`flex shrink-0 items-center gap-2 ${groupIndex > 0 ? "pl-3" : ""}`}>
+        <span className="shrink-0 text-xs font-medium text-muted-foreground">{group.label}</span>
+        {group.codes.map(code => {
+          const region = REGION_BY_CODE.get(code);
+          if (!region) return null;
+          return <Button key={region.code} type="button" variant="outline" aria-pressed={activeRegion === region.code} className={`min-h-11 shrink-0 rounded-full ${activeRegion === region.code ? "border-primary text-primary" : "text-muted-foreground"}`} onClick={() => chooseRegion(region.code)}>{region.label}</Button>;
+        })}
+      </div>)}
     </nav>
-    <div className="mt-4 flex min-h-11 items-center gap-3">
+    <div className="mt-5 flex min-h-11 items-center gap-3">
       <Switch id="trending-adult" className="min-h-5!" checked={state.adult === true} onCheckedChange={setAdult} />
       <label htmlFor="trending-adult" className="text-sm font-medium">Show adult topics</label>
     </div>
     <GatedContent>
-      <section className="mt-6" aria-label="Trending topic results" aria-busy={isFetching}>
+      <section className="mt-8" aria-label="Trending topic results" aria-busy={isFetching}>
         {rows.length === 0 ? <p role="status" className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">{activeRegion === "SITE" ? "Not enough searches yet. Popular searches from our visitors will appear here as the site grows." : "Nothing is trending here right now. Check back soon."}</p> : <>
-          <ul className="grid gap-4 sm:grid-cols-2">{rows.map(row => <TopicCard key={`${row.region}-${row.rank}-${row.topic}`} row={row} />)}</ul>
-          {updated ? <p className="mt-6 text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">Updated {updated}</p> : null}
+          <ul className="grid gap-5 sm:grid-cols-2">{rows.map((row, index) => <TopicCard key={`${row.region}-${row.rank}-${row.topic}`} row={row} position={index + 1} />)}</ul>
+          {updated ? <p className="mt-8 text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">Updated {updated}</p> : null}
         </>}
       </section>
     </GatedContent>
@@ -134,25 +149,55 @@ function TrendingPage() {
   </PageShell>;
 }
 
-function TopicCard({ row }: { row: TrendingTopic }) {
+function TopicCard({ row, position }: { row: TrendingTopic; position: number }) {
+  const [expanded, setExpanded] = useState(false);
   const display = row.region === "SOCIAL" ? `#${row.topic}` : row.topic.charAt(0).toUpperCase() + row.topic.slice(1);
+  const hiddenCount = Math.max(0, row.channels.length - INITIAL_CHANNELS);
+  const visibleChannels = expanded ? row.channels : row.channels.slice(0, INITIAL_CHANNELS);
+
   return <li className="min-w-0">
-    <Card className="flex h-full flex-col rounded-lg border-border">
-      <CardHeader className="p-5">
-        <div className="flex min-w-0 items-start gap-3"><span className="shrink-0 font-mono text-sm text-muted-foreground" aria-label={`Rank ${row.rank}`}>#{row.rank}</span><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h2 className="break-words text-lg font-bold">{display}</h2>{row.adult ? <span className="adult-tag inline-flex rounded-full px-2 py-0.5 text-xs">Adult</span> : null}</div><p className="mt-2 text-xs text-muted-foreground">{row.traffic ? `${row.traffic} · ` : ""}{sourceLabel(row.source)}</p></div></div>
-      </CardHeader>
-      <CardContent className="flex-1 px-5">
-        {row.channels.length > 0 ? <ul>{row.channels.slice(0, 5).map(channel => <li key={channel.username} className="border-t border-border py-4 first:border-t-0 first:pt-0">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-            <div className="min-w-0"><h3 className="break-words text-sm font-semibold">{channel.title?.trim() || `@${channel.username}`}</h3><p className="mt-1 break-all text-xs text-muted-foreground">@{channel.username}</p></div>
-            <div className="flex shrink-0 flex-wrap items-start justify-end gap-2"><Badge variant="secondary">{channel.kind === "group" ? "Group" : "Channel"}</Badge><span className="font-mono text-xs text-muted-foreground" aria-label={`${formatMembers(channel.member_count)} members`}>{formatMembers(channel.member_count).replace("~", "")}</span></div>
+    <Card className="flex h-full flex-col rounded-lg border-border/60">
+      <CardHeader className="px-5 pt-4 pb-3">
+        <div className="flex min-w-0 items-baseline gap-2.5">
+          <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label={`Position ${position}`}>{position}</span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="break-words text-base font-semibold leading-snug">{display}</h2>
+              {row.adult ? <span className="adult-tag inline-flex rounded-full px-2 py-0.5 text-xs">Adult</span> : null}
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">{row.traffic ? `${row.traffic} · ` : ""}{sourceLabel(row.source)}</p>
           </div>
-          <a href={`https://t.me/${channel.username}`} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-primary">Open in Telegram<span className="sr-only">: {channel.title?.trim() || `@${channel.username}`}</span></a>
-        </li>)}</ul> : <p className="text-sm text-muted-foreground">No channels linked to this topic yet.</p>}
+        </div>
+      </CardHeader>
+      <CardContent className="flex-1 px-5 py-0">
+        {row.channels.length > 0 ? <>
+          <ul className="divide-y divide-border/50 border-t border-border/50">
+            {visibleChannels.map(channel => {
+              const label = channel.title?.trim() || `@${channel.username}`;
+              const kindLabel = channel.kind === "group" ? "Group" : "Channel";
+              return <li key={channel.username}>
+                <a href={`https://t.me/${channel.username}`} target="_blank" rel="noopener noreferrer nofollow" className="group flex min-h-11 flex-col justify-center py-2 transition-colors hover:text-primary">
+                  <div className="flex min-w-0 items-center justify-between gap-3">
+                    <span className="truncate text-sm font-medium">{label}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted-foreground" aria-label={`${formatMembers(channel.member_count)} members`}>
+                      {formatMembers(channel.member_count).replace("~", "")}
+                      <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/70 transition-colors group-hover:text-primary" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <span className="truncate text-xs text-muted-foreground">@{channel.username} · {kindLabel}</span>
+                  <span className="sr-only">Open in Telegram</span>
+                </a>
+              </li>;
+            })}
+          </ul>
+          {hiddenCount > 0 ? <button type="button" onClick={() => setExpanded(current => !current)} className="mt-1 inline-flex min-h-11 items-center text-xs font-medium text-muted-foreground hover:text-foreground">
+            {expanded ? "Show less" : `Show ${hiddenCount} more`}
+          </button> : null}
+        </> : <p className="border-t border-border/50 py-3 text-sm text-muted-foreground">No channels linked to this topic yet.</p>}
       </CardContent>
-      <CardFooter className="flex flex-wrap gap-2 px-5">
-        <Button asChild variant="outline" size="sm" className="min-h-11 flex-1"><a href={xSearchUrl(row.topic)} target="_blank" rel="noopener noreferrer nofollow">Search on X</a></Button>
-        <Button asChild variant="outline" size="sm" className="min-h-11 flex-1"><Link to="/search" search={{ q: row.topic }}>More channels</Link></Button>
+      <CardFooter className="flex gap-2 px-5 pt-3 pb-4">
+        <Button asChild variant="outline" size="sm" className="min-h-11 flex-1 border-border/60 text-xs font-normal text-muted-foreground hover:text-foreground"><a href={xSearchUrl(row.topic)} target="_blank" rel="noopener noreferrer nofollow">Search on X</a></Button>
+        <Button asChild variant="outline" size="sm" className="min-h-11 flex-1 border-border/60 text-xs font-normal text-muted-foreground hover:text-foreground"><Link to="/search" search={{ q: row.topic }}>More channels</Link></Button>
       </CardFooter>
     </Card>
   </li>;
