@@ -2,9 +2,18 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { isRegion, sourceLabel, timeAgo, TREND_REGIONS, xSearchUrl } from "./trending";
 
+test("TREND_REGIONS keeps the country order and appends language and social regions", () => {
+  assert.deepEqual(TREND_REGIONS.map(region => region.code), ["WW", "SITE", "KE", "NG", "ZA", "US", "GB", "IN", "L_SW", "L_AR", "L_HI", "L_ES", "L_FR", "L_PT", "SOCIAL"]);
+  assert.equal(TREND_REGIONS.find(region => region.code === "SOCIAL")?.label, "Social buzz");
+});
+
 test("isRegion accepts every configured region and rejects unknown values", () => {
   for (const region of TREND_REGIONS) assert.equal(isRegion(region.code), true);
   for (const value of ["ww", "XX", "", null, undefined, 1]) assert.equal(isRegion(value), false);
+});
+
+test("isRegion accepts the new language and social regions", () => {
+  for (const code of ["L_SW", "L_AR", "L_HI", "L_ES", "L_FR", "L_PT", "SOCIAL"]) assert.equal(isRegion(code), true);
 });
 
 test("xSearchUrl encodes the complete topic and uses a typed search", () => {
@@ -23,5 +32,6 @@ test("timeAgo uses friendly minute, hour and day labels", () => {
 test("sourceLabel names each topic source", () => {
   assert.equal(sourceLabel("google"), "Google Trends");
   assert.equal(sourceLabel("wikipedia"), "Wikipedia");
+  assert.equal(sourceLabel("mastodon"), "Mastodon");
   assert.equal(sourceLabel("searches"), "Searched on Community Scout");
 });

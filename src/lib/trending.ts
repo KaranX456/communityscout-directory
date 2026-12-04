@@ -10,10 +10,17 @@ export const TREND_REGIONS = [
   { code: "US", label: "United States" },
   { code: "GB", label: "United Kingdom" },
   { code: "IN", label: "India" },
+  { code: "L_SW", label: "Swahili" },
+  { code: "L_AR", label: "Arabic" },
+  { code: "L_HI", label: "Hindi" },
+  { code: "L_ES", label: "Spanish" },
+  { code: "L_FR", label: "French" },
+  { code: "L_PT", label: "Portuguese" },
+  { code: "SOCIAL", label: "Social buzz" },
 ] as const;
 
 export type TrendRegion = (typeof TREND_REGIONS)[number]["code"];
-export type TrendSource = "google" | "wikipedia" | "searches";
+export type TrendSource = "google" | "wikipedia" | "mastodon" | "searches";
 export type TrendChannel = {
   username: string;
   title: string | null;
@@ -72,5 +79,6 @@ export function timeAgo(iso: string, now = Date.now()): string {
 export function sourceLabel(source: TrendSource): string {
   if (source === "google") return "Google Trends";
   if (source === "wikipedia") return "Wikipedia";
+  if (source === "mastodon") return "Mastodon";
   return "Searched on Community Scout";
 }

@@ -102,7 +102,7 @@ function TrendingPage() {
 
   return <PageShell>
     <h1 className="text-3xl font-bold">Trending on Telegram</h1>
-    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Wikipedia and what people search for here. Listings are not endorsements.</p>
+    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Wikipedia (in several languages), Mastodon and what people search for here. Listings are not endorsements.</p>
     <nav aria-label="Trending regions" className="mt-6 flex gap-2 overflow-x-auto pb-2">
       {TREND_REGIONS.map(region => <Button key={region.code} type="button" variant="outline" aria-pressed={activeRegion === region.code} className={`min-h-11 shrink-0 rounded-full ${activeRegion === region.code ? "border-primary text-primary" : "text-muted-foreground"}`} onClick={() => chooseRegion(region.code)}>{region.label}</Button>)}
     </nav>
@@ -135,11 +135,11 @@ function TrendingPage() {
 }
 
 function TopicCard({ row }: { row: TrendingTopic }) {
-  const topic = row.topic.charAt(0).toUpperCase() + row.topic.slice(1);
+  const display = row.region === "SOCIAL" ? `#${row.topic}` : row.topic.charAt(0).toUpperCase() + row.topic.slice(1);
   return <li className="min-w-0">
     <Card className="flex h-full flex-col rounded-lg border-border">
       <CardHeader className="p-5">
-        <div className="flex min-w-0 items-start gap-3"><span className="shrink-0 font-mono text-sm text-muted-foreground" aria-label={`Rank ${row.rank}`}>#{row.rank}</span><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h2 className="break-words text-lg font-bold">{topic}</h2>{row.adult ? <span className="adult-tag inline-flex rounded-full px-2 py-0.5 text-xs">Adult</span> : null}</div><p className="mt-2 text-xs text-muted-foreground">{row.traffic ? `${row.traffic} · ` : ""}{sourceLabel(row.source)}</p></div></div>
+        <div className="flex min-w-0 items-start gap-3"><span className="shrink-0 font-mono text-sm text-muted-foreground" aria-label={`Rank ${row.rank}`}>#{row.rank}</span><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h2 className="break-words text-lg font-bold">{display}</h2>{row.adult ? <span className="adult-tag inline-flex rounded-full px-2 py-0.5 text-xs">Adult</span> : null}</div><p className="mt-2 text-xs text-muted-foreground">{row.traffic ? `${row.traffic} · ` : ""}{sourceLabel(row.source)}</p></div></div>
       </CardHeader>
       <CardContent className="flex-1 px-5">
         {row.channels.length > 0 ? <ul>{row.channels.slice(0, 5).map(channel => <li key={channel.username} className="border-t border-border py-4 first:border-t-0 first:pt-0">
