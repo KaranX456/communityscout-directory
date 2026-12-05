@@ -14,3 +14,4 @@
 - [ ] Test Bots filter/action rules and verify available admin access
 - [x] Add the public Trending page, navigation and home topics strip
 - [x] Test trending helpers and verify phone/desktop layouts
+- [x] Add World news and Entertainment trending regions

@@ -4,6 +4,8 @@ import { supabase } from "./supabase";
 export const TREND_REGIONS = [
   { code: "WW", label: "Worldwide" },
   { code: "SITE", label: "Popular on Community Scout" },
+  { code: "NEWS", label: "World news" },
+  { code: "ENT", label: "Entertainment" },
   { code: "KE", label: "Kenya" },
   { code: "NG", label: "Nigeria" },
   { code: "ZA", label: "South Africa" },
@@ -20,7 +22,7 @@ export const TREND_REGIONS = [
 ] as const;
 
 export type TrendRegion = (typeof TREND_REGIONS)[number]["code"];
-export type TrendSource = "google" | "wikipedia" | "mastodon" | "searches";
+export type TrendSource = "google" | "wikipedia" | "mastodon" | "news" | "searches";
 export type TrendChannel = {
   username: string;
   title: string | null;
@@ -80,5 +82,6 @@ export function sourceLabel(source: TrendSource): string {
   if (source === "google") return "Google Trends";
   if (source === "wikipedia") return "Wikipedia";
   if (source === "mastodon") return "Mastodon";
+  if (source === "news") return "Google News";
   return "Searched on Community Scout";
 }

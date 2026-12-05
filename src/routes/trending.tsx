@@ -18,7 +18,7 @@ const TITLE = `Trending on Telegram — ${BRAND.name}`;
 const DESCRIPTION = "See what is trending right now in your country and worldwide, and jump straight to the Telegram channels and groups about it.";
 const CANONICAL = "https://communityscout-directory.lovable.app/trending";
 const REGION_GROUPS: { label: string; codes: readonly TrendRegion[] }[] = [
-  { label: "Top", codes: ["WW", "SITE"] },
+  { label: "Top", codes: ["WW", "NEWS", "ENT", "SITE"] },
   { label: "Countries", codes: ["KE", "NG", "ZA", "US", "GB", "IN"] },
   { label: "Languages", codes: ["L_SW", "L_AR", "L_HI", "L_ES", "L_FR", "L_PT"] },
   { label: "Social", codes: ["SOCIAL"] },
@@ -110,7 +110,7 @@ function TrendingPage() {
 
   return <PageShell>
     <h1 className="text-3xl font-bold">Trending on Telegram</h1>
-    <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Wikipedia (in several languages), Mastodon and what people search for here. Listings are not endorsements.</p>
+    <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Topic lists come from Google Trends, Google News, Wikipedia (in several languages), Mastodon and what people search for here. Listings are not endorsements.</p>
     <nav aria-label="Trending regions" className="mt-8 flex items-center gap-2 overflow-x-auto pb-2">
       {REGION_GROUPS.map((group, groupIndex) => <div key={group.label} role="group" aria-label={group.label} className={`flex shrink-0 items-center gap-2 ${groupIndex > 0 ? "pl-3" : ""}`}>
         <span className="shrink-0 text-xs font-medium text-muted-foreground">{group.label}</span>
