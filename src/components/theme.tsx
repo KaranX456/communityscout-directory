@@ -20,8 +20,10 @@ export function ThemeToggle() {
     } catch {
       /* ignore */
     }
+    const isAdmin = /^\/admin(?:\/|$)/.test(window.location.pathname);
     const system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const next = (stored === "light" || stored === "dark" ? stored : system) as Theme;
+    const fallback: Theme = isAdmin ? system : "dark";
+    const next = stored === "light" || stored === "dark" ? stored : fallback;
     setTheme(next);
     apply(next);
   }, []);

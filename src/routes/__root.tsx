@@ -109,8 +109,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement,a=/^\\/admin(?:\\/|$)/.test(location.pathname),t=null;try{t=localStorage.getItem("cs_theme")}catch(e){}var n=t==="light"||t==="dark"?t:a?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark";d.classList.toggle("dark",n==="dark");d.style.colorScheme=n;})();`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
