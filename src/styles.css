@@ -250,7 +250,7 @@ html:not(.dark) body:has(.public-site) {
   --popover-foreground: #0B0B0C;
   --border: #E4E4E7;
   --input: #D4D4D8;
-  --primary: #4D6A00;
+  --primary: #0B0B0C;
   --primary-foreground: #FFFFFF;
   --muted: #F4F4F5;
   --muted-foreground: #52525B;
@@ -260,7 +260,7 @@ html:not(.dark) body:has(.public-site) {
   --accent-foreground: #18181B;
   --destructive: #B42318;
   --destructive-foreground: #FFFFFF;
-  --ring: #4D6A00;
+  --ring: #0B0B0C;
   --description: #52525B;
   --legal-body: #3F3F46;
   --faint: #71717A;
@@ -269,6 +269,102 @@ html:not(.dark) body:has(.public-site) {
   --shadow-card: none;
   --shadow-lift: none;
   --hero-ring: 0 0 0 6px rgba(0,0,0,.03);
+  --control-hover: #27272A;
+  --pill-foreground: #3F3F46;
+  --border-hover: #A1A1AA;
+  --tiny-accent: #C8F031;
+}
+/* Reverse-monochrome public light theme; never reaches dark or admin pages. */
+html:not(.dark) body:has(.public-site) :is(.bg-primary, button[data-state="checked"], [role="checkbox"][data-state="checked"]) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 11px;
+}
+html:not(.dark) body:has(.public-site) :is(.bg-primary, button[data-state="checked"]):hover {
+  background: var(--control-hover);
+}
+html:not(.dark) body:has(.public-site) [role="switch"] > span {
+  background: var(--card);
+}
+html:not(.dark) body:has(.public-site) :is(.query-pill, button.rounded-full:not([role="switch"]), .filter-pills button) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--pill-foreground);
+}
+html:not(.dark) body:has(.public-site) :is(.query-pill, button.rounded-full:not([role="switch"]), .filter-pills button):hover {
+  background: var(--muted);
+  border-color: var(--border-hover);
+}
+html:not(.dark) body:has(.public-site) :is(button[aria-pressed="true"], button.rounded-full.border-primary, .filter-pills button.border-primary, [role="tab"][data-state="active"]) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+html:not(.dark) body:has(.public-site) :is(button[aria-pressed="true"], button.rounded-full.border-primary, .filter-pills button.border-primary, [role="tab"][data-state="active"]):hover {
+  background: var(--control-hover);
+  border-color: var(--control-hover);
+}
+html:not(.dark) body:has(.public-site) :is(nav[aria-label="Trending regions"], nav[aria-label="Bot categories"]) button[aria-pressed="true"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--tiny-accent);
+}
+html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2)) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: none;
+}
+html:not(.dark) body:has(.public-site) .result-row {
+  margin-top: 12px;
+  padding: 19px 16px;
+}
+html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2)):hover {
+  background: var(--card);
+  border-color: var(--border-hover);
+}
+html:not(.dark) body:has(.public-site) [aria-label^="Position "] {
+  background: var(--tiny-accent);
+  color: var(--foreground);
+  border-radius: 6px;
+  font-weight: 700;
+  padding: 1px 7px;
+}
+html:not(.dark) body:has(.public-site) .bg-card.border:has([aria-label^="Position "]) a[href^="/search"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 11px;
+}
+html:not(.dark) body:has(.public-site) .bg-card.border:has([aria-label^="Position "]) a[href^="/search"]:hover {
+  background: var(--control-hover);
+}
+html:not(.dark) body:has(.public-site) .bg-card.border a[href^="https://x.com/search"] {
+  background: var(--card);
+  border-color: var(--border);
+  border-radius: 11px;
+}
+html:not(.dark) body:has(.public-site) .bg-card.border a[href^="https://x.com/search"]:hover {
+  background: var(--muted);
+  border-color: var(--border-hover);
+}
+html:not(.dark) body:has(.public-site) .public-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+html:not(.dark) body:has(.public-site) .public-footer {
+  background: var(--card);
+  border-color: var(--border);
+}
+html:not(.dark) body:has(.public-site) .public-header button[aria-label^="Switch to"] {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+html:not(.dark) body:has(.public-site) .public-header button[aria-label^="Switch to"]:hover {
+  background: var(--muted);
 }
 html:not(.dark) body:has(.public-site) [data-sonner-toaster] {
   --normal-bg: #FFFFFF;
