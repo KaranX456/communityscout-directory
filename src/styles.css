@@ -372,6 +372,27 @@ html:not(.dark) body:has(.public-site) [data-sonner-toaster] {
   --normal-border: #E4E4E7;
   color-scheme: light;
 }
+/* Faint lime glow behind the top of every public page; light mode only. */
+html:not(.dark) body:has(.public-site)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 520px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 380px at 50% -6%, rgba(200,240,49,.16), transparent 70%),
+    radial-gradient(520px 260px at 92% 6%, rgba(200,240,49,.08), transparent 70%);
+}
+html:not(.dark) body:has(.public-site) .public-site {
+  position: relative;
+  background: transparent;
+}
+html:not(.dark) body:has(.public-site) .public-header {
+  background: transparent;
+}
 body:has(.public-site) .font-mono { font-family: "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
 body:has(.public-site) [class*="shadow"] { box-shadow: none; }
 body:has(.public-site) :is(button, input, select, textarea) { min-height: 44px; }
