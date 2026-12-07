@@ -418,7 +418,7 @@ html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2),
   border-color: var(--accent-border);
   transform: translateY(-2px);
 }
-html:not(.dark) body:has(.public-site) :is(.filter-pills button.border-primary, button.rounded-full[aria-pressed="true"], [role="tab"][data-state="active"])::before {
+html:not(.dark) body:has(.public-site) :is(.filter-pills button.border-primary, button.rounded-full.border-primary, button.rounded-full[aria-pressed="true"], [role="tab"][data-state="active"])::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -496,11 +496,72 @@ html:not(.dark) body:has(.public-site) .biggest-row > div:first-child::before {
   color: var(--foreground);
   font: 700 12px "Geist Mono", monospace;
 }
-html:not(.dark) body:has(.public-site) .public-home .member-track {
+html:not(.dark) body:has(.public-site) .member-track {
   background: var(--border);
 }
-html:not(.dark) body:has(.public-site) .public-home .member-track span {
+html:not(.dark) body:has(.public-site) .member-track span {
   background: var(--tiny-accent);
+}
+/* Match Browse, Bots and community results to the Trending card language. */
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"], nav[aria-label="Breadcrumb"], > div > ul a[href^="/category/"]) > div > h1 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"], nav[aria-label="Breadcrumb"], > div > ul a[href^="/category/"]) > div > h1 + p {
+  max-width: 48rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row),
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul:has(> li > .bg-card.border) {
+  counter-reset: listing-position;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) > li,
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul:has(> li > .bg-card.border) > li {
+  position: relative;
+  counter-increment: listing-position;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) > li::before,
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul:has(> li > .bg-card.border) > li::before {
+  content: counter(listing-position);
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 4px;
+  border-radius: 6px;
+  background: var(--tiny-accent);
+  color: var(--foreground);
+  font: 700 12px "Geist Mono", monospace;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) > li::before {
+  top: 18px;
+  left: 16px;
+}
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul:has(> li > .bg-card.border) > li::before {
+  top: 20px;
+  left: 20px;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) .result-row > div:first-child > h2 {
+  padding-left: 36px;
+}
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul > li > .bg-card.border > div:first-child {
+  padding-left: 58px;
+}
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul > li > .bg-card.border > div:last-child a[href^="https://t.me/"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 11px;
+}
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul > li > .bg-card.border > div:last-child a[href^="https://t.me/"]:hover {
+  background: var(--control-hover);
+  border-color: var(--control-hover);
 }
 @media (prefers-reduced-motion: reduce) {
   html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2), a.bg-card.border):hover {
