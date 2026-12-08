@@ -273,9 +273,7 @@ html:not(.dark) body:has(.public-site) {
   --pill-foreground: #3F3F46;
   --border-hover: #A1A1AA;
   --tiny-accent: #C8F031;
-  --accent-border: #B5CC70;
-  --accent-wash: #F7FAEC;
-  --focus-lime: 0 0 0 4px rgba(200,240,49,.35);
+  --focus-lime: 0 0 0 3px rgba(200,240,49,.22);
   --public-card-shadow: 0 2px 8px rgba(11,11,12,.04);
 }
 /* Reverse-monochrome public light theme; never reaches dark or admin pages. */
@@ -331,11 +329,16 @@ html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2))
   border-color: var(--border-hover);
 }
 html:not(.dark) body:has(.public-site) [aria-label^="Position "] {
+  background: transparent;
+  color: var(--muted-foreground);
+  border-radius: 6px;
+  font-weight: 400;
+  padding: 1px 7px;
+}
+html:not(.dark) body:has(.public-site) [aria-label="Position 1"] {
   background: var(--tiny-accent);
   color: var(--foreground);
-  border-radius: 6px;
   font-weight: 700;
-  padding: 1px 7px;
 }
 html:not(.dark) body:has(.public-site) .bg-card.border:has([aria-label^="Position "]) a[href^="/search"] {
   background: var(--primary);
@@ -376,19 +379,17 @@ html:not(.dark) body:has(.public-site) [data-sonner-toaster] {
   --normal-border: #E4E4E7;
   color-scheme: light;
 }
-/* Faint lime glow behind the top of every public page; light mode only. */
+/* Barely visible lime glow above the public hero; light mode only. */
 html:not(.dark) body:has(.public-site)::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 520px;
+  height: 360px;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(900px 380px at 50% -6%, rgba(200,240,49,.16), transparent 70%),
-    radial-gradient(520px 260px at 92% 6%, rgba(200,240,49,.08), transparent 70%);
+  background: radial-gradient(900px 340px at 50% -8%, rgba(200,240,49,.07), transparent 70%);
 }
 html:not(.dark) body:has(.public-site) .public-site {
   position: relative;
@@ -399,7 +400,7 @@ html:not(.dark) body:has(.public-site) .public-header {
 }
 /* Shared public light-only accents and elevated listing surfaces. */
 html:not(.dark) body:has(.public-site) :is(input:not([type="checkbox"]), select, textarea, [role="combobox"]):focus-visible {
-  border-color: var(--accent-border);
+  border-color: var(--input);
   box-shadow: var(--focus-lime);
   outline: 2px solid var(--foreground);
   outline-offset: 3px;
@@ -415,7 +416,7 @@ html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2),
 }
 html:not(.dark) body:has(.public-site) :is(.result-row, .bg-card.border:has(h2), a.bg-card.border):hover {
   background: var(--card);
-  border-color: var(--accent-border);
+  border-color: var(--border-hover);
   transform: translateY(-2px);
 }
 html:not(.dark) body:has(.public-site) :is(.filter-pills button.border-primary, button.rounded-full.border-primary, button.rounded-full[aria-pressed="true"], [role="tab"][data-state="active"])::before {
@@ -428,32 +429,10 @@ html:not(.dark) body:has(.public-site) :is(.filter-pills button.border-primary, 
   background: var(--tiny-accent);
 }
 html:not(.dark) body:has(.public-site) :is(button.rounded-full, .query-pill):not([aria-pressed="true"]):not(.border-primary):hover {
-  border-color: var(--accent-border);
+  border-color: var(--border-hover);
 }
 html:not(.dark) body:has(.public-site) :where(a, button).border:where(:not(.bg-primary):not([aria-pressed="true"]):not(.border-primary):not(.query-pill):not(.bg-card)) {
   background-color: var(--card);
-}
-html:not(.dark) body:has(.public-site) .public-home .section-label::after {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 2px;
-  margin-top: 8px;
-  background: var(--tiny-accent);
-}
-html:not(.dark) body:has(.public-site) #home-trending-title::after {
-  margin-inline: auto;
-}
-html:not(.dark) body:has(.public-site) .public-home a[href^="/trending"].query-pill {
-  gap: 8px;
-}
-html:not(.dark) body:has(.public-site) .public-home a[href^="/trending"].query-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  border-radius: 50%;
-  background: var(--tiny-accent);
 }
 html:not(.dark) body:has(.public-site) .public-home a[href="/bots"] {
   border-radius: 999px;
@@ -461,7 +440,7 @@ html:not(.dark) body:has(.public-site) .public-home a[href="/bots"] {
   background: var(--card);
 }
 html:not(.dark) body:has(.public-site) .public-home a[href="/bots"]:hover {
-  border-color: var(--accent-border);
+  border-color: var(--border-hover);
 }
 html:not(.dark) body:has(.public-site) .public-home ul:has(.biggest-row) {
   counter-reset: biggest-position;
@@ -475,7 +454,7 @@ html:not(.dark) body:has(.public-site) .biggest-row {
   transition: background-color 160ms ease;
 }
 html:not(.dark) body:has(.public-site) .biggest-row:hover {
-  background: var(--accent-wash);
+  background: var(--muted);
 }
 html:not(.dark) body:has(.public-site) .biggest-row > div:first-child {
   position: relative;
@@ -492,15 +471,20 @@ html:not(.dark) body:has(.public-site) .biggest-row > div:first-child::before {
   height: 26px;
   padding-inline: 4px;
   border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: 400 12px "Geist Mono", monospace;
+}
+html:not(.dark) body:has(.public-site) .public-home li:first-child > .biggest-row > div:first-child::before {
   background: var(--tiny-accent);
   color: var(--foreground);
-  font: 700 12px "Geist Mono", monospace;
+  font-weight: 700;
 }
 html:not(.dark) body:has(.public-site) .member-track {
   background: var(--border);
 }
 html:not(.dark) body:has(.public-site) .member-track span {
-  background: var(--tiny-accent);
+  background: var(--foreground);
 }
 /* Match Browse, Bots and community results to the Trending card language. */
 html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"], nav[aria-label="Breadcrumb"], > div > ul a[href^="/category/"]) > div > h1 {
@@ -535,9 +519,15 @@ html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]
   height: 26px;
   padding-inline: 4px;
   border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: 400 12px "Geist Mono", monospace;
+}
+html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) > li:first-child::before,
+html:not(.dark) body:has(.public-site) main:has(nav[aria-label="Bot categories"]) ul:has(> li > .bg-card.border) > li:first-child::before {
   background: var(--tiny-accent);
   color: var(--foreground);
-  font: 700 12px "Geist Mono", monospace;
+  font-weight: 700;
 }
 html:not(.dark) body:has(.public-site) main ul:has(> li > .result-row) > li::before {
   top: 18px;
